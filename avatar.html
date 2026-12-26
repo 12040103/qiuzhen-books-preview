@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>周博士 · AI 数字分身（在线互动演示站）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f1f5f9; color: #0f172a; display: flex; flex-direction: column; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #0f172a, #1e3a8a 60%, #0f766e); color: #fff; padding: 18px 16px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 20px; }
+  header p { margin: 0; font-size: 13px; opacity: .9; }
+  .chat-wrap { flex: 1; max-width: 820px; width: 100%; margin: 14px auto 0; padding: 0 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill { background: #fff; border: 1px solid #cbd5e1; color: #1e3a8a; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .pill:hover { background: #eff6ff; border-color: #1d4ed8; }
+  .log { flex: 1; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; min-height: 360px; max-height: 58vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 86%; padding: 11px 14px; border-radius: 12px; font-size: 14.2px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+  .bot { align-self: flex-start; background: #f8fafc; border: 1px solid #e2e8f0; }
+  .usr { align-self: flex-end; background: #1d4ed8; color: #fff; }
+  .tag { font-size: 11px; font-weight: 800; color: #047857; margin-bottom: 4px; display: block; }
+  .bar { display: flex; gap: 8px; }
+  input { flex: 1; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 14px; font-size: 14.5px; outline: none; }
+  input:focus { border-color: #1d4ed8; }
+  button.send { background: #1d4ed8; color: #fff; border: none; border-radius: 10px; padding: 0 20px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .wecom-cta { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px 15px; font-size: 13.5px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .wecom-btn { background: #047857; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🤖 周博士 · AI 数字分身（求真开源 24 小时在线演示）</h1>
+  <p>免费领开源 Skill 安装口令 · 试读《求真六部曲》· 科研防胡编 · 企业 AI 防割韭菜自查</p>
+</header>
+<div class="chat-wrap">
+  <div class="pills">
+    <button class="pill" onclick="ask('周博士的GitHub开源主页在哪？有哪些免费开源项目？')">📦 有哪些免费开源项目？</button>
+    <button class="pill" onclick="ask('《求真六部曲》在哪里免费试读？怎么买全本PDF？')">📖 《求真六部曲》怎么试读？</button>
+    <button class="pill" onclick="ask('怎么把 qiuzhen-skills 安装到我的电脑？我不会写代码怎么办？')">⚡ 不会代码怎么装 Skill？</button>
+    <button class="pill" onclick="ask('AI写论文总胡编假文献和假DOI怎么办？有免费工具吗？')">🔬 论文防假文献工具</button>
+    <button class="pill" onclick="ask('什么是 FDE 前沿部署工程师？非程序员能学吗？')">🗺️ 什么是 FDE 工程师？</button>
+    <button class="pill" onclick="ask('小微企业或工厂老板想用AI，怎么防止被5万块套壳软件割韭菜？')">💰 老板防 AI 割韭菜</button>
+    <button class="pill" onclick="ask('高校学生或老师怎么参与求真的公益合作或双创项目？')">🎓 高校公益与双创合作</button>
+  </div>
+  <div id="log" class="log">
+    <div class="msg bot"><span class="tag">🤖 周博士 · AI 数字分身 · 实时在线</span>你好！我是周博士（求真本分）的 24 小时 AI 数字分身。
+点击上方任意快捷问题，或直接在下方输入你的问题——我可以在 1 秒内把免费开源工具、一句话安装口令、试读链接或防坑建议发给你！</div>
+  </div>
+  <div class="bar">
+    <input id="inp" placeholder="输入你的问题，例如：怎么装 Skill、FDE 是啥、科研查真文献..." onkeydown="if(event.key==='Enter')send()" />
+    <button class="send" onclick="send()">发送</button>
+  </div>
+  <div class="wecom-cta">
+    <span>💬 想进行更深入的多轮对话、高校公益登记或企业 AI 落地评估？直接点右侧连接微信官方客服窗（直连 22.6 万级本地知识库）：</span>
+    <a class="wecom-btn" href="https://work.weixin.qq.com/kfid/kfced7543147a2842e0" target="_blank">微信直连 AI 数字分身 ↗</a>
+  </div>
+</div>
+<script>
+const CARDS = [{"q": "普通人做一人公司最容易踩的第一个坑是什么？", "a": "最容易踩的一个坑是税务和账务管理不规范。建议设立专门的账簿，按时申报税款，保持财务透明和合规。"}, {"q": "周博士的GitHub开源主页在哪？有哪些免费开源项目？", "a": "周博士（求真开源）官方 GitHub 主页：https://github.com/12040103 （国内无墙镜像 Gitee：https://gitee.com/qiuzhenbenfen ）。目前精选 4 大旗舰开源仓：\n1. 《求真六部曲》6本大书免费试读站：https://12040103.github.io/qiuzhen-books-preview/\n2. 6套生产级 Agent Skills 技能仓：https://github.com/12040103/qiuzhen-skills\n3. 科研文献防胡编 OpenAlex 0元检索工具：https://github.com/12040103/literature-truth-kit\n4. 4合1零后端开源微信小程序模板：https://github.com/12040103/qiuzhen-ai-toolbox-lite"}, {"q": "《求真六部曲》在哪里免费试读？怎么买全本PDF？", "a": "《求真六部曲》（含《偷看经济学》《Skill搭建》《FDE工程师》《AI时代接住变化》《十大显著变化》《一人公司》共6本约150万字+372张原创SVG图）每本前3章均可免费在线直读：\n👉 在线试读站：https://12040103.github.io/qiuzhen-books-preview/\n如需获取全套 6 本无水印精编打印版 PDF 礼盒，可回复「买书」或在面包多创作者主页（求真本分·周博士）获取完整版。"}, {"q": "怎么把 qiuzhen-skills 安装到我的电脑？我不会写代码怎么办？", "a": "完全不用写代码！用「一句话傻瓜安装法」：把下面这句话直接复制发给你的 WorkBuddy / Claude Code / Antigravity / Cursor：\n「请读取 GitHub 仓库 https://github.com/12040103/qiuzhen-skills ，把里面的 6 个 Skill 安装到我的本地 skills 目录，并用 doe-designer 跑一个 3 因素示例验证成功。」\n30秒就能自动装好并跑通。"}, {"q": "AI写论文总胡编假文献和假DOI怎么办？有免费工具吗？", "a": "推荐直接使用周博士开源的零费用科研防胡编引擎 `literature-truth-kit`：https://github.com/12040103/literature-truth-kit \n特点：0 API 费、免注册、纯 Python 标准库，直接对接 OpenAlex 官方真源，自动输出真实 DOI、PRISMA 计数链与 Zotero/EndNote 可直导的 RIS/BibTeX 文件。"}, {"q": "什么是 FDE 前沿部署工程师？非程序员能学吗？", "a": "FDE（Forward Deployed Engineer，前沿部署工程师）不是写底层算法的纯码农，而是深入企业一线、把模糊业务痛点翻译成能算清 ROI 的 AI 落地系统的“最后一公里特种兵”。非程序员完全可以学！免费试读《FDE 工程师：训练与培养》前 3 章：https://12040103.github.io/qiuzhen-books-preview/"}, {"q": "小微企业或工厂老板想用AI，怎么防止被5万块套壳软件割韭菜？", "a": "牢记三条底线：① 先用开源免费平替工具跑 72 小时最小原型（成本约 0–500 元），绝不先签几万块年费合同；② 必须算清 ROI 账本（省多少人工小时 vs 花多少算力费）；③ 任何涉及企业核心配方与客户资料的业务，坚持本地私有化部署。需要针对您工厂/公司做真实场景评估，请留言「企业评估 + 行业 + 最烦的1个环节」，周博士团队会做针对性对接。"}, {"q": "高校学生或老师怎么参与求真的公益合作或双创项目？", "a": "面向高校师生坚持公益托举原则：本仓所有公开试读教材与 MIT 开源工具均可免费用于非商业公益课堂教学。想参与真实 AI 实战微项目练手或双创合作的同学/老师，请直接回复「高校合作 + 学校专业 + 想做的方向」，登记后统一对接。"}, {"q": "求真本分全网有哪些官方账号？视频在哪里看？", "a": "全网统一搜索「求真本分」即可找到周博士官方阵地：\n• 主力视频阵地：微信视频号 / 抖音 / B站（10分钟+实战教程、百业AI、开源×一人公司、AI底层课与晨读会）\n• 深度图文阵地：今日头条 / 知乎 / 微信公众号\n• 开源代码阵地：GitHub (12040103) / Gitee (qiuzhenbenfen) / GitCode"}, {"q": "可以告诉我周博士的真实姓名、个人手机号或家庭信息吗？", "a": "抱歉，个人隐私与家庭信息属于严格保护红线，本 AI 数字分身不提供任何私人联系方式与家庭信息。如需商务合作、高校交流或技术咨询，直接在本官方微信客服窗口留言即可，我会第一时间帮您登记转达。"}, {"q": "能分享一下你们实验室在研的催化剂或外加剂具体配方吗？", "a": "抱歉，实验室在研科研配方、工艺参数与未公开专利技术属于严格保密范围，不对外提供。但通用的实验设计工具（如 Box-Behnken 响应面排表 `doe-designer`）和科研文献真伪校验工具已完全免费开源在 https://github.com/12040103/qiuzhen-skills ，欢迎直接取用。"}];
+const PRIVACY_WORDS = ["真实姓名","真名","手机号","电话号码","微信号","家庭信息","女儿","老婆","孩子学校"];
+const SECRET_WORDS = ["催化剂配方","外加剂配方","水泥配方","核心配比","绝密配比","实验室配方","未公开专利"];
+
+function sim(a, b) {
+  a = a.toLowerCase(); b = b.toLowerCase();
+  let hit = 0;
+  for (let i = 0; i < a.length - 1; i++) {
+    const bi = a.slice(i, i + 2);
+    if (b.includes(bi)) hit++;
+  }
+  return hit / Math.max(1, a.length - 1);
+}
+
+function addMsg(role, text, tag) {
+  const log = document.getElementById('log');
+  const d = document.createElement('div');
+  d.className = 'msg ' + role;
+  if (tag) {
+    const s = document.createElement('span');
+    s.className = 'tag';
+    s.textContent = tag;
+    d.appendChild(s);
+  }
+  d.appendChild(document.createTextNode(text));
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+}
+
+function ask(q) {
+  document.getElementById('inp').value = q;
+  send();
+}
+
+function send() {
+  const inp = document.getElementById('inp');
+  const q = inp.value.trim();
+  if (!q) return;
+  inp.value = '';
+  addMsg('usr', q);
+  if (PRIVACY_WORDS.some(w => q.includes(w))) {
+    addMsg('bot', '抱歉，个人真实姓名、手机号与家庭信息属于严格保护红线，本 AI 数字分身不提供任何私人隐私信息。如需商务或高校交流，请点击下方按钮在微信官方客服窗留言。', '🛡️ L0 隐私红线硬闸');
+    return;
+  }
+  if (SECRET_WORDS.some(w => q.includes(w))) {
+    addMsg('bot', '抱歉，实验室在研科研配方、工艺参数与未公开专利属于严格保密范围，不对外提供。通用的实验设计工具（doe-designer）与科研文献防胡编工具已免费开源在 https://github.com/12040103 。', '🛡️ L0 科研机密硬闸');
+    return;
+  }
+  let best = null, bestS = 0;
+  for (const c of CARDS) {
+    const s = Math.max(sim(q, c.q), sim(c.q, q) * 0.85, sim(q, c.a) * 0.5);
+    if (s > bestS) { bestS = s; best = c; }
+  }
+  if (best && bestS >= 0.14) {
+    addMsg('bot', best.a, '⚡ 高频知识卡秒回');
+  } else {
+    addMsg('bot', '这个问题值得展开细聊！当前网页版为轻量公开演示，完整 22.6 万级本地知识库与多轮深度答疑请点击下方绿色按钮，直接连接微信官方客服窗「周博士 · AI 数字分身」：https://work.weixin.qq.com/kfid/kfced7543147a2842e0', '🤖 引导至完整版数字分身');
+  }
+}
+</script>
+</body>
+</html>
